@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  :lang(hi) {
+    font-family: 'DM Sans', 'Tiro Devanagari Hindi', system-ui, sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(1200px 600px at 0% -10%, rgba(76,175,125,0.18), transparent 60%),
+      radial-gradient(900px 500px at 100% -10%, rgba(201,162,39,0.10), transparent 60%),
+      linear-gradient(180deg, #f4f7f4, #eaf1ec);
+  }
+
+  *:focus-visible {
+    outline: 2px solid #4caf7d;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition active:scale-[0.98];
+  }
+  .btn-primary {
+    @apply btn bg-gov-green-dark text-white hover:bg-gov-green-mid disabled:opacity-50;
+  }
+  .btn-outline {
+    @apply btn border border-gov-green-dark text-gov-green-dark hover:bg-gov-green-dark hover:text-white disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply btn text-gov-text hover:bg-gov-green-soft;
+  }
+  .btn-danger {
+    @apply btn bg-gov-urgent text-white hover:bg-red-700 disabled:opacity-50;
+  }
+  .input {
+    @apply w-full rounded-lg border border-gov-border bg-white px-3 py-2 text-sm placeholder:text-gov-muted focus:border-gov-green-mid focus:outline-none focus:ring-2 focus:ring-gov-green-mid/30;
+  }
+  .label {
+    @apply block text-sm font-medium text-gov-text;
+  }
+  .help { @apply text-xs text-gov-muted mt-1; }
+
+  .card {
+    @apply rounded-2xl bg-gov-surface border border-gov-border shadow-card p-5 transition;
+  }
+  .card-hover {
+    @apply hover:shadow-card-hover hover:-translate-y-0.5;
+  }
+  .stat-card {
+    @apply card flex flex-col gap-1;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium;
+  }
+  .badge-low      { @apply badge bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200; }
+  .badge-medium   { @apply badge bg-amber-50 text-amber-800 ring-1 ring-amber-200; }
+  .badge-high     { @apply badge bg-orange-50 text-orange-800 ring-1 ring-orange-200; }
+  .badge-urgent   { @apply badge bg-red-50 text-red-800 ring-1 ring-red-200; }
+  .badge-status-pending     { @apply badge bg-amber-50 text-amber-800 ring-1 ring-amber-200; }
+  .badge-status-in_progress { @apply badge bg-sky-50 text-sky-800 ring-1 ring-sky-200; }
+  .badge-status-completed   { @apply badge bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200; }
+  .badge-status-delayed     { @apply badge bg-rose-50 text-rose-800 ring-1 ring-rose-200; }
+  .badge-status-cancelled   { @apply badge bg-stone-50 text-stone-700 ring-1 ring-stone-200; }
+
+  .pulse-mic {
+    @apply animate-pulseRing;
+  }
+  .skeleton {
+    @apply rounded-lg bg-gradient-to-r from-gov-green-soft via-gov-bg to-gov-green-soft bg-[length:200%_100%] animate-[skeleton_1.4s_ease-in-out_infinite];
+  }
+  .pill-input {
+    @apply flex items-center gap-2 rounded-full border border-gov-border bg-white px-3 py-1.5 text-sm shadow-sm focus-within:border-gov-green-mid focus-within:ring-2 focus-within:ring-gov-green-mid/30;
+  }
+  .nav-link {
+    @apply flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-gov-text hover:bg-gov-green-soft transition;
+  }
+  .nav-link-active {
+    @apply bg-gov-green-dark text-white hover:bg-gov-green-dark;
+  }
+  .timeline-dot {
+    @apply absolute left-[7px] top-1.5 h-3 w-3 rounded-full ring-4 ring-gov-surface;
+  }
+}
+
+@keyframes skeleton {
+  0%,100% { background-position: 200% 0; }
+  50% { background-position: 0 0; }
+}
